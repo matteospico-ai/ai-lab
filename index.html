@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI Lab · il percorso di @matti_ia_</title>
-<meta name="description" content="Un videocorso in 21 lezioni, per chi parte da zero: fai con l'intelligenza artificiale i lavori che le piccole attività comprano, e impari a venderli. Con due chiamate private con Matteo.">
+<title>AI Lab · fai siti con l'IA e vendili alle attività</title>
+<meta name="description" content="Un videocorso in 21 lezioni, per chi parte da zero: fai il sito di un'attività con ChatGPT, impari a chi proporlo e come farti pagare. Con due chiamate private con Matteo.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="AI Lab · il percorso di @matti_ia_">
-<meta property="og:description" content="Crea servizi con l'intelligenza artificiale e vendili alle PMI. 21 lezioni da zero, con due chiamate private.">
+<meta property="og:title" content="AI Lab · fai siti con l'IA e vendili alle attività">
+<meta property="og:description" content="Fai siti con l'intelligenza artificiale e vendili alle attività. 21 lezioni da zero, con due chiamate private.">
 <meta property="og:image" content="https://matteospico-ai.github.io/ai-lab/img/og-anteprima.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -125,6 +125,9 @@ details ul { list-style:none; padding:0 0 22px 150px; font-size:17px; } details 
 .offerta b { font-family:'Sora',sans-serif; font-weight:700; font-size:15px; letter-spacing:.03em; font-variant-numeric:tabular-nums; color:var(--crema); background:#2A0703; border-radius:999px; padding:5px 11px; }
 @keyframes richiamo { 0% { box-shadow:0 0 0 0 rgba(255,107,94,.55); } 70%,100% { box-shadow:0 0 0 12px rgba(255,107,94,0); } }
 @keyframes lampeggia { to { visibility:hidden; } }
+.offerta.posti { background:linear-gradient(180deg,#F3D98E,#D9B24E); border-color:#FBEBC0; color:#2A1E03; box-shadow:none; animation:none; } .offerta.posti .punto { background:#2A1E03; } .offerta.posti b { background:#2A1E03; color:#FBEBC0; font-family:'Archivo',sans-serif; font-weight:800; letter-spacing:.04em; }
+.prezzo .prima span { color:var(--oro); }
+.box-posti { text-align:center; margin:0 0 30px; padding:20px 22px; border-radius:16px; border:1px solid rgba(232,200,114,.35); background:rgba(232,200,114,.07); } .box-posti .tit { display:block; font-size:12.5px; font-weight:700; letter-spacing:.2em; text-transform:uppercase; color:var(--oro); } .box-posti b { display:block; font-stretch:76%; font-weight:900; font-size:40px; line-height:1.1; color:var(--crema); margin:6px 0 10px; } .box-posti p { font-size:15.5px; line-height:1.5; }
 @media (prefers-reduced-motion:reduce) { .offerta, .offerta .punto { animation:none; } }
 @media (max-width:480px) { .barra .marchio .nome { display:none; } .barra .w { gap:10px; } .barra .mini { padding:8px 12px; font-size:15px; } }
 @media (max-width:640px) { .timer .cifre { gap:8px; } .timer .cifre div { min-width:66px; } .timer b { font-size:28px; } .offerta { gap:7px; padding:4px 4px 4px 10px; font-size:13px; } .offerta .sconto { display:none; } .offerta b { font-size:13.5px; padding:4px 8px; }.prezzo .prima s { font-size:32px; } }
@@ -185,15 +188,15 @@ footer { border-top:1px solid rgba(255,255,255,.08); font-size:14px; color:var(-
 </head>
 <body>
 
-<div class="barra"><div class="w"><a class="marchio" href="#"><img src="img/simbolo-ailab.png" alt=""><span class="nome"><b>AI</b>Lab</span></a><a class="offerta" href="#prezzo" aria-label="Vai al prezzo dell'offerta"><span class="punto" aria-hidden="true"></span><span class="lab">Offerta</span><span class="sconto">−74%</span><b data-conto>23:59:59</b></a><a class="mini" href="#" data-wa>Prenota</a></div></div>
+<div class="barra"><div class="w"><a class="marchio" href="#"><img src="img/simbolo-ailab.png" alt=""><span class="nome"><b>AI</b>Lab</span></a><a class="offerta posti" href="#prezzo" aria-label="Vai ai posti fondatori"><span class="punto" aria-hidden="true"></span><span class="lab" data-barra-lab>Fondatori</span><b data-barra-posti>3 posti</b></a><a class="mini" href="#" data-wa>Prenota</a></div></div>
 
 <!-- apertura -->
 <section class="hero">
   <picture class="sfondo"><source media="(max-width:860px)" srcset="img/hero-sfondo-mobile.jpg"><img src="img/hero-sfondo-desktop.jpg" alt=""></picture>
   <div class="w testo">
     <p class="sopratitolo">Videocorso da zero, con affiancamento</p>
-    <h1>Crea servizi con l'<em>intelligenza artificiale</em> e vendili alle PMI</h1>
-    <p class="sub">Anche se ChatGPT non l'hai mai aperto. Impari a fare i lavori che le piccole attività comprano: il sito, l'assistente che risponde sul sito, caroselli, reel e grafiche. Poi impari a trovare a chi venderli e a farti pagare.</p>
+    <h1>Fai siti con l'<em>intelligenza artificiale</em> e vendili alle attività</h1>
+    <p class="sub">Anche se ChatGPT non l'hai mai aperto. Ti faccio vedere come si fa il sito di un locale con ChatGPT, a chi proporlo, cosa scrivere e come farti pagare. Quando il primo è venduto, aggiungi gli altri lavori: l'assistente sul sito, i caroselli, i reel.</p>
     <a class="cta" href="#" data-wa><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>Prenota la chiamata gratuita</a>
     <p class="sotto-cta">Si apre WhatsApp. Ci sentiamo per 15 minuti, senza impegno.</p>
   </div>
@@ -358,10 +361,10 @@ footer { border-top:1px solid rgba(255,255,255,.08); font-size:14px; color:var(-
   <h2>Quanto costa <em>il percorso</em></h2>
   <div class="pan prezzo">
     <span class="eti">PERCORSO + 2 CHIAMATE PRIVATE</span>
-    <p class="prima"><s>750 €</s><span>Prezzo di lancio</span></p>
-    <div class="cifra"><sup>€</sup><span>197</span></div>
-    <p class="una">una volta sola · accesso per sempre</p>
-    <div class="timer"><span class="tit">L'offerta finisce tra</span><div class="cifre"><div><b data-h>23</b><small>ore</small></div><div><b data-m>59</b><small>minuti</small></div><div><b data-s>59</b><small>secondi</small></div></div></div>
+    <p class="prima"><span data-prezzo-eti>Prezzo fondatori · dicembre</span></p>
+    <div class="cifra"><sup>€</sup><span data-prezzo>97</span></div>
+    <p class="una" data-prezzo-una>una volta sola · accesso per sempre · finiti i tre posti, 197 €</p>
+    <div class="box-posti" data-box-posti><span class="tit">Posti fondatori rimasti</span><b><span data-posti>3</span> su 3</b><p>Ai primi tre chiedo una cosa sola: quando incassi il primo lavoro, mi mandi un minuto di video su com'è andata. Non ho ancora recensioni di iscritti, e preferisco dirtelo invece di inventarle.</p></div>
     <ul class="dentro">
       <li>Le <em>21 lezioni</em>, con i passaggi a schermo</li>
       <li>Sotto ogni lezione, il testo con le richieste e i messaggi da copiare</li>
@@ -387,6 +390,7 @@ footer { border-top:1px solid rgba(255,255,255,.08); font-size:14px; color:var(-
   <details><summary><b>Quanto tempo ci vuole?</b></summary><p>Le lezioni sono corte: tutte insieme fanno poco più di mezz'ora. Il tempo vero lo prendono i lavori e i contatti. All'inizio è trovare le attività e scrivergli che ti prende di più.</p></details>
   <details><summary><b>Serve ChatGPT a pagamento?</b></summary><p>Per le prime lezioni no: basta il piano gratuito. Dalla lezione sul sito ti serve ChatGPT Plus, 23 € al mese. Per il reel ti serve anche Claude Pro, 20 dollari al mese più le tasse, e per il video con l'avatar HeyGen, 29 dollari al mese. Questi due ti servono solo se fai quei lavori: all'inizio ti basta Plus. Gli abbonamenti non sono compresi nel prezzo del percorso.</p></details>
   <details><summary><b>Quanto si guadagna?</b></summary><p>Dipende. Noi ti diamo i prezzi di partenza: il sito da 250 €, l'assistente sul sito da 150 a 250 €, un carosello da 80 a 120 €, una locandina o un menù da 50 a 80 €, e il mensile 150 € al mese. Chi capisce il cliente che ha davanti, lo stesso sito lo vende anche a 300, 400, 500 €. E conta l'impegno: se pensi che sia una cosa semplice, sbagli. Quanto incassi dipende da quante attività contatti, e nessuno te lo può promettere.</p></details>
+  <details data-solo-posti><summary><b>Perché i primi tre pagano 97 €?</b></summary><p>Perché AI Lab è nuovo e non ho ancora recensioni di iscritti. Ai primi tre di dicembre faccio un prezzo più basso, e in cambio chiedo un minuto di video quando incassano il primo lavoro. Finiti i tre posti, il prezzo è 197 €.</p></details>
   <details><summary><b>Il sito a quanto si propone, e cosa comprende?</b></summary><p>Da 250 €, con un giro di modifiche compreso. Metà la chiedi come acconto in chiamata, l'altra metà quando il sito è online. Dominio e hosting li paga l'attività, a parte, perché il sito resta suo.</p></details>
   <details><summary><b>L'estensione per Google Maps è compresa?</b></summary><p>Sì. Si chiama SmartScraper e la trovi nei materiali del corso: è una cartella che carichi in Chrome. Nella lezione 13 ti faccio vedere come, un clic alla volta.</p></details>
   <details><summary><b>Le due chiamate quando si fanno?</b></summary><p>Quando ti servono. Di solito una prima di contattare le attività e una dopo le prime risposte.</p></details>
@@ -396,7 +400,7 @@ footer { border-top:1px solid rgba(255,255,255,.08); font-size:14px; color:var(-
 <section class="finale"><div class="w centro">
   <div class="occhio">Il primo passo</div>
   <h2>Vuoi capire se <em>fa per te</em>?</h2>
-  <p class="grande">Scrivimi su WhatsApp e fissiamo una chiamata di 15 minuti. Le chiamate le faccio io, quindi seguo poche persone alla volta.</p>
+  <p class="grande">Scrivimi su WhatsApp e fissiamo una chiamata di 15 minuti. Le chiamate le faccio io, quindi seguo poche persone alla volta<span data-solo-posti>: a dicembre i posti a 97 € sono tre</span>.</p>
   <div class="blocco-cta"><a class="cta" href="#" data-wa><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>Prenota la chiamata gratuita</a><p class="sotto-cta">Si apre WhatsApp. Ci sentiamo per 15 minuti, senza impegno.</p></div>
 </div></section>
 
@@ -409,25 +413,30 @@ footer { border-top:1px solid rgba(255,255,255,.08); font-size:14px; color:var(-
 
 <a class="wa" href="#" data-wa-aiuto aria-label="Scrivimi su WhatsApp"><span class="palla"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></span><span class="nuv">Hai bisogno di aiuto?</span></a>
 
+<script src="posti.js"></script>
 <script>
 const N = "https://wa.me/393517668141?text=";
-const WA = N + encodeURIComponent("Ciao Matteo, ho visto la pagina di AI Lab e vorrei sentirti per capire se fa per me.");
+const POSTI = Math.max(0, Number(window.POSTI_FONDATORI) || 0);
+const WA = N + encodeURIComponent(POSTI ? "Ciao Matteo, ho visto AI Lab: c'è ancora un posto fondatori? Vorrei sentirti per capire se fa per me." : "Ciao Matteo, ho visto la pagina di AI Lab e vorrei sentirti per capire se fa per me.");
 const AIUTO = N + encodeURIComponent("Ciao Matteo, ho una domanda su AI Lab.");
 document.querySelectorAll("[data-wa]").forEach(a => { a.href = WA; a.target = "_blank"; a.rel = "noopener"; });
-document.querySelectorAll("[data-wa-aiuto]").forEach(a => { a.href = AIUTO; a.target = "_blank"; a.rel = "noopener"; });
-// conto alla rovescia: finisce a mezzanotte e ricomincia da 24 ore, senza salvare niente nel browser
+// posti fondatori: il numero sta in posti.js
 (function () {
-  const due = n => String(n).padStart(2, "0");
-  const conto = document.querySelectorAll("[data-conto]"), H = document.querySelector("[data-h]"), M = document.querySelector("[data-m]"), S = document.querySelector("[data-s]");
-  function tick() {
-    const ora = new Date(), fine = new Date(ora);
-    fine.setHours(24, 0, 0, 0);
-    const t = Math.max(0, Math.floor((fine - ora) / 1000)), h = Math.floor(t / 3600), m = Math.floor(t % 3600 / 60), s = t % 60;
-    conto.forEach(e => e.textContent = due(h) + ":" + due(m) + ":" + due(s));
-    if (H) H.textContent = due(h); if (M) M.textContent = due(m); if (S) S.textContent = due(s);
+  const q = s => document.querySelector(s);
+  if (POSTI) {
+    q("[data-posti]").textContent = POSTI;
+    q("[data-barra-posti]").textContent = POSTI === 1 ? "1 posto" : POSTI + " posti";
+  } else {
+    q("[data-barra-lab]").textContent = "Prezzo";
+    q("[data-barra-posti]").textContent = "197 €";
+    q("[data-prezzo-eti]").textContent = "Prezzo del percorso";
+    q("[data-prezzo]").textContent = "197";
+    q("[data-prezzo-una]").textContent = "una volta sola · accesso per sempre";
+    q("[data-box-posti]").remove();
+    document.querySelectorAll("[data-solo-posti]").forEach(e => e.remove());
   }
-  tick(); setInterval(tick, 1000);
 })();
+document.querySelectorAll("[data-wa-aiuto]").forEach(a => { a.href = AIUTO; a.target = "_blank"; a.rel = "noopener"; });
 </script>
 </body>
 </html>
