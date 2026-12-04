@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Sfoglia · Pasticceria napoletana</title>
+<link rel="preload" href="img/riccia-vera.webp" as="image">
+<link rel="stylesheet" href="../base.css">
+<style>
+@font-face { font-family:'Bodoni Moda'; src:url(../_fonts/bodoni.woff2) format('woff2'); font-weight:400 900; font-display:swap; }
+@font-face { font-family:'Bodoni Moda'; src:url(../_fonts/bodoni-italic.woff2) format('woff2'); font-weight:400 900; font-style:italic; font-display:swap; }
+@font-face { font-family:'Fraunces'; src:url(../_fonts/fraunces.woff2) format('woff2'); font-weight:300 900; font-display:swap; }
+@font-face { font-family:'Fraunces'; src:url(../_fonts/fraunces-italic.woff2) format('woff2'); font-weight:300 900; font-style:italic; font-display:swap; }
+@font-face { font-family:'Inter Tight'; src:url(../_fonts/intertight.woff2) format('woff2'); font-weight:300 700; font-display:swap; }
+:root { --oro-t:#93561C; --rosa:#F3D5D3; --rosa2:#E9B8B4; --crema:#FBF3E8; --cacao:#3A2420; --cacao2:#5B3A33; --oro:#C98A3E; --carica-bg:#3A2420; --carica-fg:#F3D5D3; --cursore:#FBF3E8; }
+html { background:var(--rosa); }
+body { font-family:'Inter Tight',system-ui,sans-serif; color:var(--cacao); background:var(--rosa); -webkit-font-smoothing:antialiased; overflow-x:hidden; }
+.bod, h1, h2, h3 { font-family:'Bodoni Moda',serif; font-weight:500; }
+em { font-style:italic; }
+.carica .marca, .carica .num { font-family:'Bodoni Moda',serif; }
+.carica .giu span { font-size:13px; letter-spacing:.2em; text-transform:uppercase; }
+
+nav { position:fixed; inset:0 0 auto; z-index:30; display:grid; grid-template-columns:1fr auto 1fr; align-items:center; padding:20px clamp(20px,4vw,56px); transition:background .4s, padding .4s; }
+nav.su { background:rgba(251,243,232,.8); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); padding-block:12px; }
+nav ul { list-style:none; display:flex; gap:30px; font-size:13px; letter-spacing:.06em; text-transform:uppercase; }
+.logo { font-family:'Bodoni Moda',serif; font-style:italic; font-size:30px; font-weight:600; }
+nav .dx { justify-self:end; }
+.btn { display:inline-flex; align-items:center; gap:10px; font-size:14px; font-weight:600; letter-spacing:.04em; border-radius:99px; padding:15px 26px; background:var(--cacao); color:var(--crema); transition:transform .35s cubic-bezier(.2,.8,.1,1), background .3s; }
+.btn:hover { background:var(--oro); }
+nav .btn { padding:11px 20px; font-size:13px; }
+@media (max-width:760px){ nav { grid-template-columns:1fr auto; } nav ul { display:none; } }
+
+/* apertura: la parola dietro, la riccia davanti */
+.hero { position:relative; height:100svh; min-height:600px; overflow:hidden; display:grid; place-items:center; background:radial-gradient(70% 60% at 50% 60%, #F8E2DF, var(--rosa) 70%); }
+.hero .parola { z-index:3; font-weight:500; position:absolute; left:0; right:0; top:31%; transform:translateY(-50%); text-align:center; font-family:'Bodoni Moda',serif; font-size:clamp(96px,20vw,340px); line-height:.8; letter-spacing:-.05em; color:var(--cacao); --dl:.06s; --d0:.15s; }
+.hero .parola em { color:var(--oro-t); }
+.hero .dolce { position:relative; z-index:2; margin-top:min(22vh,24vw); width:min(24vw,330px); transform:translateY(140px) rotate(25deg) scale(.7); opacity:0; transition:transform 2s cubic-bezier(.2,.8,.1,1) .5s, opacity .8s .5s; }
+.pronto .hero .dolce { transform:none; opacity:1; }
+.hero .dolce img { width:100%; filter:drop-shadow(0 50px 50px rgba(58,36,32,.3)); animation:galleggia 6s ease-in-out infinite; }
+@keyframes galleggia { 50% { transform:translateY(-16px) rotate(-3deg); } }
+.hero .sotto { position:absolute; left:clamp(20px,4vw,56px); right:clamp(20px,4vw,56px); bottom:34px; display:flex; justify-content:space-between; align-items:flex-end; gap:20px; z-index:3; opacity:0; transform:translateY(20px); transition:1s 1.3s; }
+.pronto .hero .sotto { opacity:1; transform:none; }
+.hero .sotto p { max-width:30ch; font-size:15px; line-height:1.55; color:var(--cacao2); }
+.hero .ora { font-size:13px; letter-spacing:.2em; text-transform:uppercase; text-align:center; }
+.hero .ora b { display:block; font-family:'Bodoni Moda',serif; font-size:44px; letter-spacing:0; font-weight:500; }
+@media (max-width:760px){ .hero .dolce { width:56vw; margin-top:6vh; } .hero .ora { display:none; } .hero .sotto { flex-direction:column; align-items:flex-start; } }
+
+/* scena: la riccia gira e si racconta */
+.giro { height:440vh; }
+.giro .ferma { display:grid; place-items:center; background:var(--fondo,#F3D5D3); color:var(--testo,#3A2420); }
+.giro .dietro { position:absolute; left:0; right:0; top:clamp(76px,11vh,110px); height:clamp(50px,6vw,96px); display:grid; place-items:center; pointer-events:none; z-index:3; overflow:hidden; padding-bottom:.1em; }
+.giro .dietro span { position:absolute; font-family:'Bodoni Moda',serif; font-weight:500; font-style:italic; font-size:clamp(40px,5vw,84px); letter-spacing:-.03em; opacity:0; transform:translateY(110%); transition:opacity .35s, transform .7s cubic-bezier(.2,.8,.1,1); color:currentColor; }
+.giro .dietro span.via { transform:translateY(-110%); }
+.giro .dietro span.on { opacity:1; transform:none; }
+.giro .pezzo { position:relative; z-index:2; margin-top:8vh; width:min(28vw,360px); will-change:transform; }
+.giro .pezzo .aperta { position:absolute; left:-40%; top:50%; width:180%; max-width:none; transform:translateY(-50%); opacity:0; }
+.giro .pezzo img { width:100%; filter:drop-shadow(0 40px 40px rgba(0,0,0,.25)); }
+.giro .eti { position:absolute; z-index:3; width:max-content; max-width:24vw; opacity:0; transform:translateY(14px); transition:opacity .5s, transform .7s cubic-bezier(.2,.8,.1,1); }
+.giro .eti.on { opacity:1; transform:none; }
+.giro .eti b { display:block; font-family:'Bodoni Moda',serif; font-style:italic; font-weight:600; font-size:clamp(22px,2vw,32px); }
+.giro .eti small { font-size:14px; opacity:.9; }
+.giro .eti::before { content:''; position:absolute; top:.85em; width:clamp(40px,7vw,110px); height:1px; background:currentColor; opacity:.4; transform:scaleX(0); transition:transform .8s .15s cubic-bezier(.2,.8,.1,1); }
+.giro .eti.on::before { transform:scaleX(1); }
+.giro .eti.s { text-align:right; } .giro .eti.s::before { left:calc(100% + 14px); transform-origin:left; }
+.giro .eti.d::before { right:calc(100% + 14px); transform-origin:right; }
+.giro .conta { position:absolute; left:clamp(20px,4vw,56px); bottom:30px; font-size:13px; letter-spacing:.2em; text-transform:uppercase; z-index:3; }
+.giro .conta b { font-family:'Bodoni Moda',serif; font-size:30px; letter-spacing:0; font-weight:600; margin-right:6px; }
+.giro .chiude { position:absolute; bottom:12vh; left:0; right:0; text-align:center; z-index:3; opacity:0; transform:translateY(30px); transition:opacity .6s, transform .8s cubic-bezier(.2,.8,.1,1); }
+.giro .chiude.on { opacity:1; transform:none; }
+.giro .chiude p { font-weight:500; font-family:'Bodoni Moda',serif; font-size:clamp(34px,4.6vw,72px); line-height:1; }
+@media (max-width:760px){ .giro .pezzo { width:56vw; } .giro .eti { top:auto !important; bottom:16vh; left:50% !important; right:auto !important; max-width:84vw; text-align:center !important; transform:translate(-50%,14px); } .giro .eti.on { transform:translate(-50%,0); } .giro .eti::before { display:none; } .giro .conta { bottom:24px; } }
+
+/* banco che scorre in orizzontale */
+.banco { height:380vh; background:var(--crema); }
+.banco .ferma { display:flex; flex-direction:column; justify-content:center; background:var(--crema); }
+.banco .testa { padding:0 clamp(20px,4vw,56px); display:flex; justify-content:space-between; align-items:flex-end; gap:30px; margin-bottom:clamp(24px,4vh,46px); }
+.banco h2 { font-size:clamp(46px,6.4vw,110px); line-height:.9; letter-spacing:-.04em; }
+.banco h2 em { color:var(--oro-t); }
+.banco .testa p { max-width:26ch; color:var(--cacao2); font-size:15px; line-height:1.55; }
+.fila { display:flex; gap:clamp(16px,2vw,28px); padding:0 clamp(20px,4vw,56px); will-change:transform; width:max-content; }
+.card { position:relative; flex:none; width:clamp(270px,30vw,440px); height:min(58vh,560px); border-radius:22px; overflow:hidden; display:flex; flex-direction:column; justify-content:space-between; padding:26px; color:var(--crema); }
+.card .n { font-size:13px; letter-spacing:.2em; }
+.card h3 { font-weight:600; font-size:clamp(34px,3vw,50px); line-height:.95; letter-spacing:-.03em; position:relative; z-index:2; }
+.card p { font-size:15px; opacity:1; margin-top:10px; position:relative; z-index:2; }
+.card .prezzo { font-weight:600; position:absolute; top:22px; right:24px; font-family:'Bodoni Moda',serif; font-size:30px; z-index:2; }
+.card .fig { position:absolute; inset:0; display:grid; place-items:center; }
+.card .fig img { transition:transform 1.2s cubic-bezier(.2,.8,.1,1); }
+.card:hover .fig img { transform:scale(1.07) rotate(-4deg); }
+.c1 { background:#C98A3E; color:#2B1A17; } .c1 .fig img { width:72%; margin-top:-22%; filter:drop-shadow(0 30px 30px rgba(0,0,0,.3)); }
+.c2 { background:#5B3A33; } .c2 .fig span { font-family:'Bodoni Moda',serif; font-style:italic; font-weight:500; font-size:clamp(70px,7vw,120px); color:#E9B8B4; margin-top:-20%; transition:transform 1.2s cubic-bezier(.2,.8,.1,1); }
+.c2:hover .fig span { transform:scale(1.07) rotate(-4deg); }
+.c3 { background:#2B1A17; } .c3 .fig img, .c4 .fig img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+.c3 .fig img { object-position:20% 50%; } .c4 .fig img { object-position:80% 50%; }
+.c3::after, .c4::after { content:''; position:absolute; inset:0; background:linear-gradient(180deg, rgba(0,0,0,.55), rgba(0,0,0,.1) 30%, rgba(0,0,0,.15) 45%, rgba(0,0,0,.85)); }
+.c5 { background:#F3D5D3; color:var(--cacao); }
+.c5 .fig span { font-family:'Bodoni Moda',serif; font-style:italic; font-size:clamp(140px,14vw,220px); line-height:1; color:#fff; text-shadow:0 20px 50px rgba(58,36,32,.15); }
+.card .tx { position:relative; z-index:2; }
+.barra-banco { margin:clamp(24px,4vh,40px) clamp(20px,4vw,56px) 0; height:2px; background:rgba(58,36,32,.12); position:relative; }
+.barra-banco i { position:absolute; inset:0; background:var(--cacao); transform-origin:left; transform:scaleX(var(--p,0)); }
+
+/* frase */
+.frase { padding:clamp(110px,15vw,220px) clamp(20px,6vw,110px); background:var(--crema); text-align:center; }
+.frase blockquote { font-weight:450; font-family:'Fraunces',serif; font-variation-settings:'opsz' 72; font-size:clamp(32px,4.2vw,66px); line-height:1.15; letter-spacing:-.02em; max-width:20ch; margin:0 auto; }
+.frase blockquote .pw { transition:color .4s; }
+.frase blockquote .ch { transition:opacity .5s; opacity:.4; transform:none !important; transition-delay:0s !important; }
+.frase blockquote .ch.on { opacity:1; }
+.frase cite { display:block; margin-top:30px; font-style:normal; font-size:13px; letter-spacing:.16em; text-transform:uppercase; color:var(--cacao2); }
+
+/* vassoi */
+.vassoi { padding:clamp(100px,12vw,170px) clamp(20px,4vw,56px); background:var(--cacao); color:var(--crema); }
+.vassoi .testa { display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:24px; }
+.vassoi h2, .vas .peso, .vas h3, .vas b { font-family:'Fraunces',serif; font-variation-settings:'opsz' 72; }
+.vassoi h2 { font-weight:450; font-size:clamp(46px,6.4vw,110px); line-height:.95; letter-spacing:-.035em; }
+.vassoi h2 em { color:var(--rosa2); }
+.vassoi .testa p { color:rgba(251,243,232,.85); font-size:15px; }
+.griglia { margin-top:60px; display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+.vas { position:relative; border:1px solid rgba(251,243,232,.16); border-radius:22px; padding:30px 28px 28px; overflow:hidden; isolation:isolate; transition:color .5s; }
+.vas::before { content:''; position:absolute; inset:0; background:var(--rosa); transform:translateY(101%); transition:transform .6s cubic-bezier(.76,0,.24,1); z-index:-1; }
+.vas:hover { color:var(--cacao); } .vas:hover::before { transform:none; }
+.vas .peso { font-weight:420; font-size:clamp(60px,6vw,96px); line-height:1; letter-spacing:-.04em; }
+.vas h3 { margin-top:40px; font-size:28px; font-style:italic; font-weight:500; }
+.vas p { margin-top:10px; font-size:15px; line-height:1.55; opacity:.9; min-height:3.2em; }
+.vas b { display:block; margin-top:24px; font-weight:500; font-size:40px; }
+@media (max-width:860px){ .griglia { grid-template-columns:1fr; } }
+
+/* ordina */
+.ordina { padding:clamp(100px,12vw,170px) 0 70px; overflow:hidden; background:var(--rosa); }
+.scorre { overflow:hidden; }
+.scorre .nastro { display:flex; width:max-content; animation:scorre 32s linear infinite; }
+.scorre .nastro span { flex:none; white-space:nowrap; padding-right:.5em; font-family:'Fraunces',serif; font-variation-settings:'opsz' 72; font-weight:450; font-size:clamp(40px,5.4vw,88px); letter-spacing:-.025em; line-height:1.2; }
+.scorre .nastro em { color:var(--oro-t); }
+.scorre .nastro i { font-style:normal; color:var(--oro-t); padding:0 .35em; font-size:.6em; vertical-align:.18em; }
+@keyframes scorre { to { transform:translateX(-50%); } }
+.ordina .centro { text-align:center; margin-top:50px; }
+.ordina .btn { padding:22px 38px; font-size:16px; }
+.info { margin:90px clamp(20px,4vw,56px) 0; display:grid; grid-template-columns:repeat(3,1fr); gap:30px; border-top:1px solid rgba(58,36,32,.16); padding-top:28px; font-size:15px; line-height:1.7; color:var(--cacao2); }
+.info b { display:block; color:var(--cacao); font-weight:600; margin-bottom:6px; }
+@media (max-width:760px){ .info { grid-template-columns:1fr; } }
+footer { padding:30px clamp(20px,4vw,56px); display:flex; justify-content:space-between; flex-wrap:wrap; gap:20px; font-size:13px; color:var(--cacao2); background:var(--rosa); border-top:1px solid rgba(58,36,32,.12); }
+</style>
+</head>
+<body>
+<div class="carica"><div class="marca"><em>Sfoglia</em> — pasticceria napoletana</div><div class="giu"><span>Prima infornata alle sette</span><div class="num">000</div></div><i class="barra"></i></div>
+
+<nav><ul><li><a href="#banco">Il banco</a></li><li><a href="#vassoi">Vassoi</a></li></ul><a class="logo" href="#">Sfoglia</a><a class="btn dx" href="#ordina" data-calamita>Ordina per domenica</a></nav>
+
+<header class="hero">
+  <div class="parola" data-chars>Sfo<em>glia</em></div>
+  <div class="dolce"><img src="img/riccia-vera.webp" alt="Una sfogliatella riccia napoletana"></div>
+  <div class="sotto">
+    <p>Riccia e frolla sfornate ogni mattina alle sette. Ancora tiepide fino alle dieci.</p>
+    <div class="ora"><b>07:00</b>Prima infornata</div>
+    <a class="btn" href="#vassoi" data-calamita>Prenota il vassoio →</a>
+  </div>
+</header>
+
+<section class="scena giro" data-scena="giro">
+  <div class="ferma">
+    <div class="dietro"><span>Croccante</span><span>Tiepida</span><span>Napoletana</span></div>
+    <div class="pezzo"><img src="img/riccia-vera.webp" alt=""><img class="aperta" src="img/riccia-aperta.webp" alt=""></div>
+    <span class="eti s" style="right:69%;top:30%"><b>Semola</b><small>per il guscio, tirata sottilissima</small></span>
+    <span class="eti d" style="left:69%;top:30%"><b>Ricotta</b><small>di pecora, setacciata due volte</small></span>
+    <span class="eti s" style="right:72%;top:52%"><b>Strutto</b><small>tra un foglio e l'altro</small></span>
+    <span class="eti d" style="left:72%;top:52%"><b>Arancia candita</b><small>a cubetti, fatta qui</small></span>
+    <span class="eti s" style="right:68%;top:74%"><b>Cannella</b><small>appena un pizzico</small></span>
+    <span class="eti d" style="left:68%;top:74%"><b>Zucchero a velo</b><small>all'ultimo, sul banco</small></span>
+    <div class="conta"><b data-fogli>0</b>fogli di pasta</div>
+    <div class="chiude"><p>Dentro, ricotta <em>e arancia candita.</em></p></div>
+  </div>
+</section>
+
+<section class="scena banco" id="banco" data-scena="banco">
+  <div class="ferma">
+    <div class="testa"><h2 data-chars-in>Il banco <em>di oggi.</em></h2><p data-rise>Cinque cose, tutte fatte qui. Quando finiscono, finiscono.</p></div>
+    <div class="fila">
+      <article class="card c1" data-hover><div class="fig"><img src="img/riccia-vera.webp" alt=""></div><span class="n">01</span><span class="prezzo">1,80 €</span><div class="tx"><h3>Sfogliatella riccia</h3><p>Semola, ricotta, canditi d'arancia</p></div></article>
+      <article class="card c2" data-hover><div class="fig"><span>Frolla</span></div><span class="n">02</span><span class="prezzo">1,80 €</span><div class="tx"><h3>Sfogliatella frolla</h3><p>Pasta frolla, stesso ripieno</p></div></article>
+      <article class="card c3" data-hover><div class="fig"><img src="img/banco.jpg" alt=""></div><span class="n" style="position:relative;z-index:2">03</span><span class="prezzo">2,20 €</span><div class="tx"><h3>Babà al rum</h3><p>Anche in barattolo da portare via</p></div></article>
+      <article class="card c4" data-hover><div class="fig"><img src="img/banco.jpg" alt=""></div><span class="n" style="position:relative;z-index:2">04</span><span class="prezzo">3 €</span><div class="tx"><h3>Pastiera</h3><p>La fetta, o intera su ordinazione</p></div></article>
+      <article class="card c5" data-hover><div class="fig"><span>❄︎</span></div><span class="n">05</span><span class="prezzo">2 €</span><div class="tx"><h3>Fiocco di neve</h3><p>Brioche ripiena di crema di latte</p></div></article>
+    </div>
+    <div class="barra-banco"><i></i></div>
+  </div>
+</section>
+
+<section class="frase">
+  <blockquote data-accendi>La riccia si fa a mano, un foglio alla volta. Per questo la domenica <em>finisce presto.</em></blockquote>
+  <cite>Il pasticciere, che arriva alle quattro</cite>
+</section>
+
+<section class="vassoi" id="vassoi">
+  <div class="testa"><h2 data-chars-in>Il vassoio <em>si prenota.</em></h2><p data-rise>Per la domenica · ordini entro il sabato</p></div>
+  <div class="griglia">
+    <div class="vas" data-rise data-hover><div class="peso">½ kg</div><h3>Vassoio piccolo</h3><p>Una dozzina di mignon misti. Per il caffè dopo pranzo, in quattro.</p><b>14 €</b></div>
+    <div class="vas" data-rise data-hover style="--rd:.1s"><div class="peso">1 kg</div><h3>Vassoio medio</h3><p>Sfogliatelle, babà e fiocchi di neve, mezzi e mezzi. Il più chiesto.</p><b>26 €</b></div>
+    <div class="vas" data-rise data-hover style="--rd:.2s"><div class="peso">2 kg</div><h3>Vassoio grande</h3><p>Per il pranzo di famiglia. Con la pastiera intera al centro.</p><b>50 €</b></div>
+  </div>
+</section>
+
+<section class="ordina" id="ordina">
+  <div class="scorre"><div class="nastro"><span>Ordini entro il sabato <i>✦</i> la domenica il vassoio è <em>pronto dalle nove</em> <i>✦</i></span><span aria-hidden="true">Ordini entro il sabato <i>✦</i> la domenica il vassoio è <em>pronto dalle nove</em> <i>✦</i></span></div></div>
+  <div class="centro"><a class="btn" href="#" data-calamita>Ordina su WhatsApp →</a></div>
+  <div class="info">
+    <div><b>Dove siamo</b>Napoli, quartiere Chiaia</div>
+    <div><b>Orari</b>Martedì – domenica 7:00 – 20:00<br>Lunedì chiuso</div>
+    <div><b>Ritiro</b>Il vassoio è pronto dalle 9 della domenica</div>
+  </div>
+</section>
+<footer><span>Sfoglia · Pasticceria napoletana</span><span>Sito d'esempio di AI Lab · l'attività è inventata · Foto della sfogliatella: <a href="https://commons.wikimedia.org/wiki/File:Sfogliatella_riccia_napoletana.jpg" target="_blank" rel="noopener">Saggittarius A</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.it" target="_blank" rel="noopener">CC BY-SA 4.0</a>, scontornata</span></footer>
+
+<script>
+(() => {
+  const lerpC = (a, b, t) => { const h = x => [1, 3, 5].map(i => parseInt(x.slice(i, i + 2), 16)); const A = h(a), B = h(b); return `rgb(${A.map((v, i) => Math.round(v + (B[i] - v) * t)).join(',')})`; };
+  const fondi = ['#F3D5D3', '#FBF3E8', '#C98A3E', '#3A2420'];
+  const testi = ['#3A2420', '#3A2420', '#2B1A17', '#FBF3E8'];
+  const scena = document.querySelector('.giro');
+  const pezzo = scena.querySelector('.pezzo'), parole = [...scena.querySelectorAll('.dietro span')], eti = [...scena.querySelectorAll('.eti')];
+  const fogli = scena.querySelector('[data-fogli]'), chiude = scena.querySelector('.chiude');
+  window.SCENE = window.SCENE || {};
+  window.SCENE.giro = (p, s) => {
+    const { tratto, morbido, mix } = M;
+    const k = p * 3, i = Math.min(2, Math.floor(k)), t = M.dentro(k - i);
+    const f = s.querySelector('.ferma');
+    f.style.setProperty('--fondo', lerpC(fondi[i], fondi[i + 1], t)); f.style.setProperty('--testo', lerpC(testi[i], testi[i + 1], t));
+    const rot = mix(-30, 330, morbido(p)), sc = mix(.7, 1.05, morbido(tratto(p, 0, .3))) * mix(1, .78, morbido(tratto(p, .8, 1)));
+    const ap = morbido(tratto(p, .8, .9)), rotF = mix(rot, 360, ap);
+    pezzo.style.transform = `translateY(${mix(0, -6, tratto(p, .8, 1))}vh) rotate(${rotF}deg) scale(${sc})`;
+    pezzo.firstElementChild.style.opacity = 1 - ap; pezzo.querySelector('.aperta').style.opacity = ap;
+    parole.forEach((w, j) => { const on = p >= j / 3 && p < (j + 1) / 3 - .02 && p < .85; w.classList.toggle('on', on); w.classList.toggle('via', !on && p >= (j + 1) / 3 - .02); });
+    if (innerWidth < 760) { let k = -1; eti.forEach((e, j) => { if (p > .12 + j * .11) k = j; }); eti.forEach((e, j) => e.classList.toggle('on', j === k && p < .8)); }
+    else eti.forEach((e, j) => e.classList.toggle('on', p > .12 + j * .085 && p < .8));
+    fogli.textContent = Math.round(morbido(tratto(p, .05, .75)) * 16);
+    chiude.classList.toggle('on', p > .86);
+  };
+  const fila = document.querySelector('.fila'), barra = document.querySelector('.barra-banco');
+  window.SCENE.banco = (p) => {
+    const q = M.tratto(p, .05, .95); const max = Math.max(0, fila.scrollWidth - innerWidth);
+    fila.style.transform = `translate3d(${-q * max}px,0,0)`; barra.style.setProperty('--p', q.toFixed(3));
+  };
+})();
+</script>
+<script src="../motion.js"></script>
+<script>
+const nav = document.querySelector('nav'); const su = () => nav.classList.toggle('su', scrollY > 40); addEventListener('scroll', su, { passive: true }); su();
+// frase che si accende parola per parola mentre scorri
+(() => {
+  const q = document.querySelector('[data-accendi]');
+  const parole = []; const giro = n => [...n.childNodes].forEach(c => { if (c.nodeType === 3) { const fr = document.createDocumentFragment(); c.textContent.split(/(\s+)/).forEach(w => { if (!w) return; if (/^\s+$/.test(w)) { fr.appendChild(document.createTextNode(' ')); return; } const s = document.createElement('span'); s.className = 'ch'; s.textContent = w; parole.push(s); fr.appendChild(s); }); c.replaceWith(fr); } else giro(c); });
+  giro(q);
+  const f = () => { const r = q.getBoundingClientRect(); const p = M.clamp((innerHeight * .85 - r.top) / (r.height + innerHeight * .4)); const n = Math.round(p * parole.length); parole.forEach((w, i) => w.classList.toggle('on', i < n)); };
+  addEventListener('scroll', f, { passive: true }); f();
+})();
+</script>
+</body>
+</html>

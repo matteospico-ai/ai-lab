@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Lama · Barberia</title>
+<link rel="preload" href="img/poltrona.jpg" as="image">
+<link rel="stylesheet" href="../base.css">
+<style>
+@font-face { font-family:'Anton'; src:url(../_fonts/anton.woff2) format('woff2'); font-display:swap; }
+@font-face { font-family:'Inter Tight'; src:url(../_fonts/intertight.woff2) format('woff2'); font-weight:300 700; font-display:swap; }
+@font-face { font-family:'Fraunces'; src:url(../_fonts/fraunces-italic.woff2) format('woff2'); font-weight:300 900; font-style:italic; font-display:swap; }
+:root { --nero:#0B0B0B; --nero2:#151413; --crema:#ECE3D2; --grigio:#A39C90; --rosso:#C8281E; --carica-bg:#0B0B0B; --carica-fg:#ECE3D2; --cursore:#ECE3D2; }
+html { background:var(--nero); }
+body { font-family:'Inter Tight',system-ui,sans-serif; color:var(--crema); background:var(--nero); -webkit-font-smoothing:antialiased; overflow-x:hidden; }
+.it { font-family:'Fraunces',serif; font-style:italic; font-weight:420; text-transform:none; }
+.carica .marca { font-family:'Anton',sans-serif; text-transform:uppercase; letter-spacing:.04em; }
+.carica .num { font-family:'Anton',sans-serif; color:var(--rosso); }
+.carica .giu span { font-size:13px; letter-spacing:.2em; text-transform:uppercase; }
+.carica .barra { background:var(--rosso); opacity:1; }
+
+nav { position:fixed; inset:0 0 auto; z-index:30; display:flex; justify-content:space-between; align-items:center; padding:20px clamp(20px,4vw,56px); transition:background .4s, padding .4s; }
+nav.su { background:rgba(11,11,11,.8); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); padding-block:12px; }
+.logo { font-family:'Anton',sans-serif; font-size:30px; letter-spacing:.02em; text-transform:uppercase; }
+.logo i { color:var(--rosso); font-style:normal; }
+nav ul { list-style:none; display:flex; gap:34px; font-size:13px; letter-spacing:.14em; text-transform:uppercase; }
+.btn { display:inline-flex; align-items:center; gap:12px; font-size:14px; font-weight:600; letter-spacing:.1em; text-transform:uppercase; padding:16px 26px; background:var(--rosso); color:#fff; border-radius:2px; transition:transform .35s cubic-bezier(.2,.8,.1,1), background .3s, color .3s; }
+.btn:hover { background:var(--crema); color:var(--nero); }
+nav .btn { padding:11px 18px; font-size:13px; }
+@media (max-width:760px){ nav ul { display:none; } }
+
+/* apertura */
+.hero { position:relative; height:100svh; min-height:620px; overflow:hidden; }
+.hero .foto { position:absolute; inset:0; }
+.hero .foto img { width:100%; height:100%; object-fit:cover; object-position:50% 70%; filter:grayscale(1) contrast(1.35) brightness(.55); transform:scale(1.25); transition:transform 2.6s cubic-bezier(.2,.8,.1,1); }
+.pronto .hero .foto img { transform:scale(1.04); }
+.hero .foto::after { content:''; position:absolute; inset:0; background:linear-gradient(180deg, rgba(11,11,11,.55), rgba(11,11,11,.1) 35%, rgba(11,11,11,.92) 88%), radial-gradient(60% 50% at 60% 40%, rgba(200,40,30,.28), transparent 70%); }
+.hero .grana { position:absolute; inset:-50%; background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/></filter><rect width='200' height='200' filter='url(%23n)' opacity='.5'/></svg>"); opacity:.13; mix-blend-mode:overlay; animation:grana 1s steps(4) infinite; pointer-events:none; }
+@keyframes grana { 25% { transform:translate(-3%,2%); } 50% { transform:translate(2%,-3%); } 75% { transform:translate(-1%,-2%); } }
+.hero .alto { position:absolute; top:clamp(110px,16vh,160px); left:clamp(20px,4vw,56px); right:clamp(20px,4vw,56px); display:flex; justify-content:space-between; gap:30px; z-index:2; opacity:0; transition:opacity 1s 1.2s; }
+.pronto .hero .alto { opacity:1; }
+.hero .alto p { max-width:32ch; font-size:16px; line-height:1.6; color:var(--crema); text-shadow:0 1px 12px rgba(0,0,0,.6); }
+.aperto { display:flex; align-items:center; gap:10px; font-size:13px; letter-spacing:.18em; text-transform:uppercase; height:max-content; }
+.aperto i { width:8px; height:8px; border-radius:50%; background:#3FD07A; box-shadow:0 0 0 0 rgba(63,208,122,.6); animation:battito 1.8s infinite; }
+@keyframes battito { 70% { box-shadow:0 0 0 10px rgba(63,208,122,0); } 100% { box-shadow:0 0 0 0 rgba(63,208,122,0); } }
+.hero h1 { position:absolute; left:0; right:0; bottom:-.06em; z-index:2; text-align:center; font-family:'Anton',sans-serif; font-weight:400; font-size:41vw; line-height:.8; letter-spacing:-.01em; text-transform:uppercase; --dl:.09s; --d0:.1s; }
+.hero h1 .ch:nth-child(2) { color:var(--rosso); }
+.hero .palo { position:absolute; right:clamp(20px,4vw,56px); bottom:36vw; z-index:3; width:18px; height:110px; border-radius:9px; overflow:hidden; border:2px solid var(--crema); background:repeating-linear-gradient(-45deg, var(--rosso) 0 10px, var(--crema) 10px 20px, #1E3A8A 20px 30px, var(--crema) 30px 40px); background-size:100% 56.5px; animation:palo 1.2s linear infinite; opacity:0; transition:opacity 1s 1.6s; }
+.pronto .hero .palo { opacity:1; }
+@keyframes palo { to { background-position:0 56.5px; } }
+@media (max-width:760px){ .hero .alto { flex-direction:column; } .hero .palo { display:none; } }
+
+/* scena: la poltrona che si avvicina */
+.vicina { height:360vh; }
+.vicina .ferma { display:grid; place-items:center; }
+.vicina .fin { position:absolute; inset:0; clip-path:inset(var(--y,32%) var(--x,36%)); }
+.vicina .fin img { width:100%; height:100%; object-fit:cover; object-position:42% 72%; transform:scale(var(--s,1.6)); filter:grayscale(var(--g,1)) contrast(1.2) brightness(.7); }
+.vicina .fin::after { content:''; position:absolute; inset:0; background:rgba(11,11,11,var(--o,.2)); }
+.vicina .parole { position:relative; z-index:2; display:grid; place-items:center; color:var(--crema); text-shadow:0 6px 50px rgba(0,0,0,.75), 0 2px 8px rgba(0,0,0,.5); }
+.vicina .parole span { grid-area:1/1; font-family:'Anton',sans-serif; text-transform:uppercase; font-size:clamp(70px,13vw,230px); line-height:.9; text-align:center; opacity:0; transform:translateY(60px) scale(.92); filter:blur(8px); transition:opacity .5s, transform .8s cubic-bezier(.2,.8,.1,1), filter .6s; }
+.vicina .parole span.on { opacity:1; transform:none; filter:none; }
+.vicina .angoli { position:absolute; inset:clamp(20px,4vw,56px); pointer-events:none; z-index:3; display:flex; justify-content:space-between; align-items:flex-end; font-size:13px; letter-spacing:.2em; text-transform:uppercase; color:var(--crema); text-shadow:0 1px 10px rgba(0,0,0,.8); }
+.vicina .angoli b { font-family:'Anton',sans-serif; font-weight:400; font-size:clamp(40px,4vw,64px); color:var(--crema); letter-spacing:0; display:block; }
+
+/* nastro */
+.nastro { background:var(--rosso); color:#fff; padding:22px 0; transform:rotate(-2.5deg); margin:clamp(50px,8vw,100px) -4vw; overflow:hidden; }
+.nastro > div { font-family:'Anton',sans-serif; font-size:clamp(40px,5.4vw,84px); text-transform:uppercase; line-height:1; display:flex; gap:.5em; align-items:center; }
+.nastro i { width:.22em; height:.22em; background:#fff; flex:none; }
+
+/* listino */
+.listino { padding:clamp(60px,8vw,110px) clamp(20px,4vw,56px) clamp(100px,12vw,170px); position:relative; }
+.listino .testa { display:flex; justify-content:space-between; align-items:flex-end; gap:30px; flex-wrap:wrap; margin-bottom:50px; }
+.listino h2, .prenota h2 { font-family:'Anton',sans-serif; font-weight:400; text-transform:uppercase; font-size:clamp(60px,9vw,160px); line-height:.86; }
+.listino h2 .it, .prenota h2 .it { color:#E8473A; }
+.listino .testa p { color:var(--grigio); font-size:15px; max-width:28ch; }
+.riga { position:relative; display:grid; grid-template-columns:70px 1fr auto auto; gap:24px; align-items:center; padding:26px 0; border-top:1px solid rgba(236,227,210,.14); isolation:isolate; overflow:hidden; }
+.riga:last-child { border-bottom:1px solid rgba(236,227,210,.14); }
+.riga::before { content:''; position:absolute; inset:0 -4vw; background:var(--rosso); transform:translateY(101%); transition:transform .5s cubic-bezier(.76,0,.24,1); z-index:-1; }
+.riga:hover::before { transform:none; }
+.riga i { font-style:normal; font-size:13px; color:var(--grigio); }
+.riga h3 { font-family:'Anton',sans-serif; font-weight:400; text-transform:uppercase; font-size:clamp(34px,4.2vw,68px); line-height:1; transition:transform .5s cubic-bezier(.2,.8,.1,1); }
+.riga:hover h3 { transform:translateX(18px); }
+.riga span { color:var(--grigio); font-size:14px; }
+.riga:hover span, .riga:hover i { color:#fff; }
+.riga b { font-family:'Anton',sans-serif; font-weight:400; font-size:clamp(30px,3vw,48px); }
+.foto-segue { position:fixed; left:0; top:0; width:240px; aspect-ratio:3/4; z-index:20; pointer-events:none; overflow:hidden; opacity:0; scale:.7; transition:opacity .3s, scale .4s cubic-bezier(.2,.8,.1,1); }
+.foto-segue.on { opacity:1; scale:1; }
+.foto-segue img { width:100%; height:100%; object-fit:cover; filter:grayscale(1) contrast(1.2); }
+@media (max-width:700px){ .riga { grid-template-columns:1fr auto; gap:6px 14px; } .riga i { display:none; } .riga span { grid-column:1; grid-row:2; } .riga b { grid-row:1/3; grid-column:2; } }
+
+/* prenota */
+.prenota { padding:clamp(100px,12vw,170px) clamp(20px,4vw,56px); background:var(--nero2); display:grid; grid-template-columns:1fr 1.1fr; gap:clamp(40px,6vw,100px); align-items:start; }
+.prenota h2 { font-size:clamp(60px,8vw,140px); }
+.prenota .info { margin-top:30px; color:var(--grigio); line-height:1.7; font-size:15px; }
+.prenota .info b { color:var(--crema); font-weight:500; }
+.widget { border:1px solid rgba(236,227,210,.14); border-radius:6px; padding:clamp(20px,3vw,34px); background:var(--nero); }
+.widget h4 { font-size:13px; letter-spacing:.2em; text-transform:uppercase; color:var(--grigio); font-weight:500; margin-bottom:14px; }
+.giorni { display:grid; grid-template-columns:repeat(5,1fr); gap:8px; margin-bottom:28px; }
+.ore { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; }
+.giorni button, .ore button { font:inherit; color:var(--crema); background:transparent; border:1px solid rgba(236,227,210,.18); border-radius:4px; cursor:pointer; transition:.25s; }
+.giorni button { padding:12px 0; font-size:13px; line-height:1.3; }
+.giorni button b { display:block; font-family:'Anton',sans-serif; font-weight:400; font-size:26px; }
+.ore button { padding:13px 0; font-size:14px; }
+.ore button[disabled] { opacity:.25; text-decoration:line-through; cursor:default; }
+.giorni button:hover, .ore button:not([disabled]):hover { border-color:var(--crema); }
+.giorni button.on, .ore button.on { background:var(--crema); color:var(--nero); border-color:var(--crema); }
+.conferma { margin-top:28px; padding-top:22px; border-top:1px solid rgba(236,227,210,.14); display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap; }
+.conferma span { font-family:'Anton',sans-serif; font-size:24px; text-transform:uppercase; }
+@media (max-width:860px){ .prenota { grid-template-columns:1fr; } }
+
+/* fondo */
+.fondo { overflow:hidden; padding-top:60px; }
+.fondo .gigante { font-family:'Anton',sans-serif; text-transform:uppercase; font-size:42vw; line-height:.78; text-align:center; color:transparent; -webkit-text-stroke:1.5px rgba(236,227,210,.45); transform:translateY(12%); }
+footer { padding:26px clamp(20px,4vw,56px); display:flex; justify-content:space-between; flex-wrap:wrap; gap:20px; font-size:13px; color:var(--grigio); border-top:1px solid rgba(236,227,210,.1); position:relative; z-index:2; background:var(--nero); }
+</style>
+</head>
+<body>
+<div class="carica"><div class="marca">Lama · barberia</div><div class="giu"><span>Una poltrona sola</span><div class="num">000</div></div><i class="barra"></i></div>
+
+<nav><a class="logo" href="#">Lam<i>a</i></a><ul><li><a href="#listino">Servizi</a></li><li><a href="#prenota">Orari</a></li></ul><a class="btn" href="#prenota" data-calamita>Prenota</a></nav>
+
+<header class="hero">
+  <div class="foto"><img src="img/poltrona.jpg" alt="La poltrona della barberia"></div>
+  <div class="grana"></div>
+  <div class="alto"><p>Barberia al Vomero. Taglio, barba e rasatura col panno caldo. Una poltrona sola: si entra su appuntamento.</p><span class="aperto"><i></i>Aperto oggi fino alle 20</span></div>
+  <i class="palo" aria-hidden="true"></i>
+  <h1 data-chars>Lama</h1>
+</header>
+
+<section class="scena vicina" data-scena="vicina">
+  <div class="ferma">
+    <div class="fin"><img src="img/poltrona.jpg" alt=""></div>
+    <div class="parole"><span>Una<br>poltrona</span><span>Un cliente</span><span>Alla volta</span></div>
+    <div class="angoli"><span><b data-min>0</b>minuti, solo per te</span><span>Vomero · Napoli</span></div>
+  </div>
+</section>
+
+<div class="nastro"><div class="nastro-x" data-x="-.4">Taglio <i></i> Barba <i></i> Sfumatura <i></i> Panno caldo <i></i> Taglio <i></i> Barba <i></i> Sfumatura <i></i> Panno caldo <i></i> Taglio <i></i> Barba</div></div>
+
+<section class="listino" id="listino">
+  <div class="testa"><h2 data-chars-in>Listino <span class="it">chiaro</span></h2><p data-rise>Prezzi scritti, niente sorprese alla cassa.</p></div>
+  <div class="righe">
+    <div class="riga" data-hover data-rise><i>01</i><h3>Taglio</h3><span>Forbice o macchinetta, lavaggio compreso · 30 min</span><b>18 €</b></div>
+    <div class="riga" data-hover data-rise><i>02</i><h3>Barba</h3><span>Rifinitura a lama e olio · 20 min</span><b>12 €</b></div>
+    <div class="riga" data-hover data-rise><i>03</i><h3>Taglio e barba</h3><span>Il più chiesto · 50 min</span><b>27 €</b></div>
+    <div class="riga" data-hover data-rise><i>04</i><h3>Rasatura</h3><span>Panno caldo, sapone a pennello, lama · 30 min</span><b>15 €</b></div>
+    <div class="riga" data-hover data-rise><i>05</i><h3>Bambini</h3><span>Fino a 12 anni · 20 min</span><b>12 €</b></div>
+  </div>
+  <div class="foto-segue" aria-hidden="true"><img src="img/poltrona.jpg" alt=""></div>
+</section>
+
+<section class="prenota" id="prenota">
+  <div>
+    <h2 data-chars-in>Scegli <span class="it">l'orario</span></h2>
+    <p class="info" data-rise><b>Martedì – sabato</b>, 9:00 – 20:00<br>Domenica e lunedì chiuso<br>Napoli, quartiere Vomero</p>
+  </div>
+  <div class="widget" data-rise>
+    <h4>Giorno</h4>
+    <div class="giorni"><button class="on">Mar<b>9</b></button><button>Mer<b>10</b></button><button>Gio<b>11</b></button><button>Ven<b>12</b></button><button>Sab<b>13</b></button></div>
+    <h4>Ora</h4>
+    <div class="ore"><button>9:00</button><button disabled>9:30</button><button>10:30</button><button disabled>11:00</button><button>15:00</button><button class="on">16:30</button><button disabled>17:15</button><button>18:00</button></div>
+    <div class="conferma"><span data-scelta>Martedì 9 · 16:30</span><a class="btn" href="#" data-calamita>Conferma su WhatsApp</a></div>
+  </div>
+</section>
+
+<div class="fondo"><div class="gigante">Lama</div></div>
+<footer><span>Lama · Barberia</span><span>Sito d'esempio di AI Lab · l'attività è inventata</span></footer>
+
+<script>
+(() => {
+  const parole = [...document.querySelectorAll('.vicina .parole span')], min = document.querySelector('[data-min]');
+  window.SCENE = { vicina: (p, s) => {
+    const { tratto, morbido, mix } = M; const q = morbido(tratto(p, 0, .7));
+    const f = s.querySelector('.ferma');
+    f.style.setProperty('--x', mix(36, 0, q) + '%'); f.style.setProperty('--y', mix(32, 0, q) + '%');
+    f.style.setProperty('--s', mix(1.6, 1, q).toFixed(3)); f.style.setProperty('--g', (1 - q * .7).toFixed(2)); f.style.setProperty('--o', mix(.35, .6, q).toFixed(2));
+    parole.forEach((w, i) => w.classList.toggle('on', p > .08 + i * .27 && p < .08 + (i + 1) * .27));
+    min.textContent = Math.round(morbido(tratto(p, .1, .9)) * 50);
+  } };
+})();
+</script>
+<script src="../motion.js"></script>
+<script>
+const nav = document.querySelector('nav'); const su = () => nav.classList.toggle('su', scrollY > 40); addEventListener('scroll', su, { passive: true }); su();
+const nomi = { Mar: 'Martedì', Mer: 'Mercoledì', Gio: 'Giovedì', Ven: 'Venerdì', Sab: 'Sabato' };
+const scelta = () => { const g = document.querySelector('.giorni .on'), o = document.querySelector('.ore .on'); document.querySelector('[data-scelta]').textContent = `${nomi[g.firstChild.textContent]} ${g.querySelector('b').textContent} · ${o ? o.textContent : 'scegli l\'ora'}`; };
+document.querySelectorAll('.giorni button').forEach(b => b.onclick = () => { document.querySelectorAll('.giorni button').forEach(x => x.classList.toggle('on', x === b)); scelta(); });
+document.querySelectorAll('.ore button:not([disabled])').forEach(b => b.onclick = () => { document.querySelectorAll('.ore button').forEach(x => x.classList.toggle('on', x === b)); scelta(); });
+const fs = document.querySelector('.foto-segue');
+if (matchMedia('(hover:hover)').matches) {
+  let x = 0, y = 0, cx = 0, cy = 0;
+  addEventListener('mousemove', e => { x = e.clientX; y = e.clientY; });
+  document.querySelectorAll('.riga').forEach(r => { r.addEventListener('mouseenter', () => fs.classList.add('on')); r.addEventListener('mouseleave', () => fs.classList.remove('on')); });
+  (function f() { cx += (x - cx) * .12; cy += (y - cy) * .12; fs.style.transform = `translate(${cx + 30}px,${cy - 160}px) rotate(${(x - cx) * .05}deg)`; requestAnimationFrame(f); })();
+}
+</script>
+</body>
+</html>
